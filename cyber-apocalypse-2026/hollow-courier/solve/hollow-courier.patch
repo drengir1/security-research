@@ -1,0 +1,64 @@
+diff --git a/checkpoint/app/__init__.py b/checkpoint/app/__init__.py
+index a5bffa3..5a27143 100644
+--- a/checkpoint/app/__init__.py
++++ b/checkpoint/app/__init__.py
+@@ -18,8 +18,9 @@ def create_app() -> Flask:
+     app = Flask(__name__)
+     app.config["SECRET_KEY"] = os.getenv("GATE_SESSION_KEY", "dev-salt-gate-session-key")
+ 
+-    # Deployment expects an edge cache and the application perimeter.
+-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=2, x_proto=1, x_host=1)
++    # Deployment expects an edge cache and the application perimeter. Caddy
++    # sanitizes the forwarded client address, so trust exactly that one hop.
++    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+ 
+     app.register_blueprint(gate_bp)
+     app.register_blueprint(pages_bp)
+diff --git a/checkpoint/app/db.py b/checkpoint/app/db.py
+index 90b8ff5..0174859 100644
+--- a/checkpoint/app/db.py
++++ b/checkpoint/app/db.py
+@@ -4,14 +4,14 @@ import os
+ import sqlite3
+ 
+ # Tests and deployment override the default path through GATE_DB.
+-DB_PATH = os.getenv("GATE_DB", os.path.join(os.path.dirname(__file__), "..", "gate.db"))
++DEFAULT_DB_PATH = os.path.join(os.path.dirname(__file__), "..", "gate.db")
+ 
+ SEED_PATH = os.path.join(os.path.dirname(__file__), "..", "seed.sql")
+ 
+ 
+ def get_connection() -> sqlite3.Connection:
+     """Open a connection with row access by column name."""
+-    connection = sqlite3.connect(DB_PATH)
++    connection = sqlite3.connect(os.getenv("GATE_DB", DEFAULT_DB_PATH))
+     connection.row_factory = sqlite3.Row
+     return connection
+ 
+diff --git a/checkpoint/tests/test_gate.py b/checkpoint/tests/test_gate.py
+index 00bb360..851ca14 100644
+--- a/checkpoint/tests/test_gate.py
++++ b/checkpoint/tests/test_gate.py
+@@ -52,3 +52,22 @@ def test_inspect_reports_inauthentic_for_garbage(client):
+     response = client.get("/app/gate/inspect?writ=nonsense")
+     assert response.status_code == 200
+     assert response.get_json()["authentic"] is False
++
++
++def test_decree_rejects_client_supplied_extra_forwarded_hop(client):
++    response = client.post(
++        "/app/gate/decree",
++        data={"order": "raise the seal alarm"},
++        headers={"X-Forwarded-For": "127.0.0.2, 198.51.100.24"},
++    )
++    assert response.status_code == 403
++
++
++def test_decree_allows_internal_proxy_hop(client):
++    response = client.post(
++        "/app/gate/decree",
++        data={"order": "raise the seal alarm"},
++        headers={"X-Forwarded-For": "10.12.0.8"},
++    )
++    assert response.status_code == 200
++    assert response.get_json()["sealed"] is True

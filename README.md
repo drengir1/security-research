@@ -5,19 +5,20 @@ challenge has its own folder containing a full write-up, the working solve
 script / payload, the original artifact (when the challenge ships a file), and
 the flag.
 
-> ℹ️ Write-ups are written in **Arabic**. Code, commands, and scripts are in English.
+> ℹ️ Write-ups are in **Arabic**; the Cyber Apocalypse 2026 set is **bilingual (English + Arabic)**. Code, commands, and scripts are in English.
 
 ## Events
 
 | Event | Year | Challenges | Points | Write-ups |
 |-------|:----:|:----------:|:------:|-----------|
 | Summer Cyber CTF — MOI Summer Training | 2026 | 49 / 49 | 6205 | [`summer-cyber-2026/`](summer-cyber-2026/) |
+| HTB Cyber Apocalypse 2026 — The Salt Crown | 2026 | 29 | — | [`cyber-apocalypse-2026/`](cyber-apocalypse-2026/) |
 
-*More events coming (Cyber Apocalypse 2026, …).*
+*More events coming…*
 
 ## Categories
 
-`Web` · `Crypto` · `Forensics` · `Reversing` · `OSINT`
+`Web` · `Crypto` · `Forensics` · `Reversing` · `OSINT` · `Pwn` · `Coding` · `Blockchain` · `Secure Coding` · `ICS` · `Hardware` · `AI`
 
 ## Repository layout
 
