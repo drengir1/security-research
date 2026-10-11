@@ -1,56 +1,71 @@
-# CTF Writeups
+# Security research
 
-Write-ups for Capture-The-Flag challenges I've solved, organized by event. Every
-challenge has its own folder containing a full write-up, the working solve
-script / payload, the original artifact (when the challenge ships a file), and
-the flag.
+Shakir Mahmood Shakir, independent security researcher, Baghdad.
+GitHub [@drengir1](https://github.com/drengir1).
 
-> ℹ️ Write-ups are in **Arabic**; the Cyber Apocalypse 2026 set is **bilingual (English + Arabic)**. Code, commands, and scripts are in English.
+Two kinds of work live here:
 
-## Events
+| Folder | What |
+|---|---|
+| [`advisories/`](advisories/) | Vulnerability research and coordinated disclosure: advisories I reported, the disclosure policy, and write-ups for findings that have no maintainer page of their own |
+| [`ctf/`](ctf/) | Capture-The-Flag write-ups by event, with working solvers and flags |
+
+## Advisories and credits
+
+Every finding was reproduced against the published package from the registry, not a git checkout,
+and checked for novelty against the GitHub Advisory Database and Snyk before it was reported.
+
+Published advisories crediting me as reporter:
+
+| Advisory | Package | Severity |
+|---|---|---|
+| [GHSA-x6wm-3hvg-6pqh](https://github.com/OpenMarshal/npm-WebDAV-Server/security/advisories/GHSA-x6wm-3hvg-6pqh) | `webdav-server` | Critical 10.0 |
+| [GHSA-6gvx-vjgp-49x3](https://github.com/lirantal/url-sheriff/security/advisories/GHSA-6gvx-vjgp-49x3) | `url-sheriff` | High 7.5 |
+| GHSA-pv2m-3wr7-9vp8 | `is-local-address` | High 7.5 |
+| GHSA-58r7-5cr4-4ffr | `tarsafe` | High 8.1 |
+
+Upstream fixes I contributed or reported:
+
+| Project | What |
+|---|---|
+| Gentoo Portage 3.0.83 | gpkg extraction hardening, [bug 982208](https://bugs.gentoo.org/982208), credited in the release NEWS |
+| [postcss#2125](https://github.com/postcss/postcss/pull/2125) | resolve symlinks before the previous-source-map containment check |
+| [is-loopback-addr#103](https://github.com/vasco-santos/is-loopback-addr/pull/103) | canonicalise addresses so alternative spellings of loopback are caught, shipped in 2.1.0 |
+| [advisory-database#9025](https://github.com/github/advisory-database/pull/9025) | npm package mapping for GHSA-jmr9-qjv8-65gv |
+
+Further findings are under a disclosure hold and will be published in [`advisories/`](advisories/)
+when their embargo ends. The policy is in [`advisories/README.md`](advisories/README.md).
+
+## CTF write-ups
+
+Write-ups are in **Arabic**; the Cyber Apocalypse 2026 set is **bilingual (English + Arabic)**.
+Code, commands and scripts are in English.
 
 | Event | Year | Challenges | Points | Write-ups |
 |-------|:----:|:----------:|:------:|-----------|
-| Summer Cyber CTF — MOI Summer Training | 2026 | 49 / 49 | 6205 | [`summer-cyber-2026/`](summer-cyber-2026/) |
-| HTB Cyber Apocalypse 2026 — The Salt Crown | 2026 | 29 | — | [`cyber-apocalypse-2026/`](cyber-apocalypse-2026/) |
+| Summer Cyber CTF, MOI Summer Training | 2026 | 49 / 49 | 6205 | [`ctf/summer-cyber-2026/`](ctf/summer-cyber-2026/) |
+| HTB Cyber Apocalypse 2026, The Salt Crown | 2026 | 29 | | [`ctf/cyber-apocalypse-2026/`](ctf/cyber-apocalypse-2026/) |
 
-*More events coming…*
-
-## Categories
-
-`Web` · `Crypto` · `Forensics` · `Reversing` · `OSINT` · `Pwn` · `Coding` · `Blockchain` · `Secure Coding` · `ICS` · `Hardware` · `AI`
-
-## Repository layout
-
-```
-ctf-writeups/
-└── summer-cyber-2026/
-    ├── README.md          # event index — all 49 challenges, flags, one-line summaries
-    ├── TARGETS.md         # target inventory / methodology notes
-    └── NN-slug/
-        ├── writeup.md     # full write-up (idea → steps → flag → defensive note)
-        ├── solve.py|.sh   # working solver / exploit / payload
-        ├── <artifact>     # original challenge file, when provided
-        └── flag.txt
-```
-
-## How to read a write-up
+Categories: `Web` · `Crypto` · `Forensics` · `Reversing` · `OSINT` · `Pwn` · `Coding` · `Blockchain` · `Secure Coding` · `ICS` · `Hardware` · `AI`
 
 Each `writeup.md` follows the same shape:
 
-- an info row — **category · difficulty · points · target · flag**
+- an info row: **category · difficulty · points · target · flag**
 - **وصف التحدي** (challenge description)
 - **الفكرة** (the idea / vulnerability)
-- **خطوات الحل** (solve steps — commands, payload, or script)
+- **خطوات الحل** (solve steps: commands, payload, or script)
 - **العلم** (the flag)
 - **ملاحظة دفاعية** (defensive takeaway)
 
-## Reproducing
-
-Solvers are self-contained. Offline (file-based) challenges read the artifact in
-their own folder; network challenges hit the live target host. Example:
+Solvers are self-contained. Offline challenges read the artifact in their own folder; network
+challenges hit the live target host:
 
 ```bash
-cd summer-cyber-2026/48-textbook-trouble-weak-rsa
+cd ctf/summer-cyber-2026/48-textbook-trouble-weak-rsa
 python solve.py
 ```
+
+## Contact
+
+Open an issue on this repository, or reach me through my [GitHub profile](https://github.com/drengir1).
+Maintainers of any package listed here: proof-of-concept code is yours on request.
