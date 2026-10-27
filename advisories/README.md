@@ -25,7 +25,13 @@ here when its disclosure hold ends, and the page is the public reference for its
 
 | CVE / ID | Package | Class | Severity |
 |---|---|---|---|
-| _publication scheduled for 2 November 2026_ | | | |
+| [CVE-2026-104575](CVE-2026-104575.md) | `@tomjs/unzip-crx` ≤ 1.1.3 | Path traversal on Windows | High 8.1 |
+| [CVE-2026-104576](CVE-2026-104576-to-104581.md#cve-2026-104576-private-ip) | `private-ip` ≤ 3.0.2 | SSRF guard bypass | High 7.5 |
+| [CVE-2026-104577](CVE-2026-104576-to-104581.md#cve-2026-104577-ssrf-agent) | `ssrf-agent` ≤ 1.0.5 | SSRF guard bypass | High 7.5 |
+| [CVE-2026-104578](CVE-2026-104576-to-104581.md#cve-2026-104578-live-server) | `live-server` ≤ 1.2.2 | Open redirect (cached 301) | Medium 6.1 |
+| [CVE-2026-104579](CVE-2026-104576-to-104581.md#cve-2026-104579-decompress-zip) | `decompress-zip` ≤ 0.3.3 | Path traversal (incomplete fix) | Medium 5.3 |
+| [CVE-2026-104580](CVE-2026-104576-to-104581.md#cve-2026-104580-http-server) | `http-server` ≤ 14.1.1 | Open redirect | Medium 6.1 |
+| [CVE-2026-104581](CVE-2026-104576-to-104581.md#cve-2026-104581-nested-property) | `nested-property` ≤ 4.0.0 | Prototype pollution (incomplete guard) | Medium 6.5 |
 
 ## Disclosure policy
 

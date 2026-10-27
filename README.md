@@ -33,8 +33,19 @@ Upstream fixes I contributed or reported:
 | [is-loopback-addr#103](https://github.com/vasco-santos/is-loopback-addr/pull/103) | canonicalise addresses so alternative spellings of loopback are caught, shipped in 2.1.0 |
 | [advisory-database#9025](https://github.com/github/advisory-database/pull/9025) | npm package mapping for GHSA-jmr9-qjv8-65gv |
 
-Further findings are under a disclosure hold and will be published in [`advisories/`](advisories/)
-when their embargo ends. The policy is in [`advisories/README.md`](advisories/README.md).
+CVEs for findings whose maintainers did not respond, with the write-up hosted here:
+
+| CVE | Package | Severity |
+|---|---|---|
+| [CVE-2026-104575](advisories/CVE-2026-104575.md) | `@tomjs/unzip-crx` | High 8.1 |
+| [CVE-2026-104576](advisories/CVE-2026-104576-to-104581.md#cve-2026-104576-private-ip) | `private-ip` | High 7.5 |
+| [CVE-2026-104577](advisories/CVE-2026-104576-to-104581.md#cve-2026-104577-ssrf-agent) | `ssrf-agent` | High 7.5 |
+| [CVE-2026-104578](advisories/CVE-2026-104576-to-104581.md#cve-2026-104578-live-server) | `live-server` | Medium 6.1 |
+| [CVE-2026-104579](advisories/CVE-2026-104576-to-104581.md#cve-2026-104579-decompress-zip) | `decompress-zip` | Medium 5.3 |
+| [CVE-2026-104580](advisories/CVE-2026-104576-to-104581.md#cve-2026-104580-http-server) | `http-server` | Medium 6.1 |
+| [CVE-2026-104581](advisories/CVE-2026-104576-to-104581.md#cve-2026-104581-nested-property) | `nested-property` | Medium 6.5 |
+
+The disclosure policy is in [`advisories/README.md`](advisories/README.md).
 
 ## CTF write-ups
 
